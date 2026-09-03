@@ -100,3 +100,15 @@ Run automated WordPress Coding Standards checks with the `WordPress-Core` rulese
 ```sh
 composer phpcs
 ```
+
+## Changelog
+
+### 0.2.10
+
+- Limited remote response sizes and pagination input to reduce resource-exhaustion risk.
+- Normalized cache keys to the request parameters used by each endpoint.
+- Kept observation filters available when a request returns no results or an error.
+- Added accessible names and visible keyboard focus for the map and recent-observations rail.
+- Added reduced-motion support for carousel scrolling and interface transitions.
+
+See [`readme.txt`](readme.txt) for the complete release history.
