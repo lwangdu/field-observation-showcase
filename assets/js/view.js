@@ -35,7 +35,7 @@ function scrollByPage( direction ) {
 
 	rail.scrollBy( {
 		left: amount * direction,
-		behavior: 'smooth'
+		behavior: window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'auto' : 'smooth'
 	} );
 }
 

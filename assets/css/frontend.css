@@ -345,6 +345,11 @@
 	z-index: 0;
 }
 
+.field-observation-showcase-map__canvas:focus-visible {
+	outline: 3px solid var(--field-observation-showcase-accent);
+	outline-offset: -4px;
+}
+
 .field-observation-showcase-map__recent {
 	background: #fff;
 	border-top: 1px solid var(--field-observation-showcase-border);
@@ -381,6 +386,11 @@
 
 .field-observation-showcase-map__thumbs::-webkit-scrollbar {
 	display: none;
+}
+
+.field-observation-showcase-map__thumbs:focus-visible {
+	outline: 3px solid var(--field-observation-showcase-accent);
+	outline-offset: 2px;
 }
 
 .field-observation-showcase-map__thumb {
@@ -486,6 +496,26 @@
 	color: var(--field-observation-showcase-accent);
 	font-weight: 700;
 	margin-block-start: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.field-observation-showcase__filter,
+	.field-observation-showcase.is-loading .field-observation-showcase__grid,
+	.field-observation-showcase.is-loading .field-observation-showcase-pagination,
+	.field-observation-showcase-map__thumb,
+	.field-observation-showcase-map__nav {
+		transition: none;
+	}
+
+	.field-observation-showcase-map__thumbs {
+		scroll-behavior: auto;
+	}
+
+	.field-observation-showcase-map__thumb:hover,
+	.field-observation-showcase-map__thumb:focus-visible,
+	.field-observation-showcase-map__thumb.is-active {
+		transform: none;
+	}
 }
 
 @media (max-width: 480px) {

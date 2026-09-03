@@ -18,6 +18,7 @@ This plugin is an independent WordPress plugin that displays publicly available 
 - Optional setting for opening iNaturalist links in a new tab.
 - Admin cache clearing for refreshing stale iNaturalist data.
 - Cached iNaturalist API requests to reduce page-load and API pressure.
+- Bounded pagination and remote response sizes to reduce resource-exhaustion risk.
 
 ## Usage
 
@@ -64,7 +65,7 @@ Use `Clear iNaturalist cache` on the settings page when source settings change o
 
 ## Accessibility
 
-The rendered block is built with semantic sections, labeled filter and pagination navigation, visible keyboard focus styles, informative image alt text, and screen-reader text for external iNaturalist links that open in a new tab.
+The rendered blocks use semantic sections, labeled filter and pagination navigation, accessible names and visible keyboard focus for the map and recent-observations rail, informative image alt text, and screen-reader text for external iNaturalist links that open in a new tab. Interface transitions and carousel scrolling also respect reduced-motion preferences.
 
 Latest local check:
 

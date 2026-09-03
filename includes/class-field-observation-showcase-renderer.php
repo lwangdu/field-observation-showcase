@@ -377,14 +377,14 @@ final class Field_Observation_Showcase_Renderer {
 				<p class="field-observation-showcase__notice"><?php esc_html_e( 'No mapped observations found for this filter.', 'field-observation-showcase' ); ?></p>
 			<?php else : ?>
 				<div class="field-observation-showcase-map" data-observations="<?php echo esc_attr( wp_json_encode( $observations ) ); ?>" data-boundary="<?php echo esc_attr( wp_json_encode( $boundary_data ) ); ?>" data-open-links-new-tab="<?php echo $open_links_in_new_tab ? 'true' : 'false'; ?>" data-view-label="<?php esc_attr_e( 'View on iNaturalist', 'field-observation-showcase' ); ?>" data-new-tab-label="<?php esc_attr_e( 'opens in a new tab', 'field-observation-showcase' ); ?>">
-					<div id="<?php echo esc_attr( $map_id ); ?>" class="field-observation-showcase-map__canvas" data-map-id="<?php echo esc_attr( $map_id ); ?>"></div>
+					<div id="<?php echo esc_attr( $map_id ); ?>" class="field-observation-showcase-map__canvas" data-map-id="<?php echo esc_attr( $map_id ); ?>" role="region" aria-label="<?php esc_attr_e( 'Interactive observation map', 'field-observation-showcase' ); ?>"></div>
 					<div class="field-observation-showcase-map__recent" aria-label="<?php esc_attr_e( 'Recent mapped observations', 'field-observation-showcase' ); ?>">
 						<h3 class="field-observation-showcase-map__recent-title"><?php esc_html_e( 'Recent Observations', 'field-observation-showcase' ); ?></h3>
 						<div class="field-observation-showcase-map__carousel"<?php echo $use_interactivity_api ? ' data-wp-interactive="field-observation-showcase/observations-map" ' . $carousel_context . ' data-wp-init="callbacks.initCarousel"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 							<button class="field-observation-showcase-map__nav field-observation-showcase-map__nav--prev" type="button" aria-label="<?php esc_attr_e( 'Previous observations', 'field-observation-showcase' ); ?>"<?php echo $use_interactivity_api ? ' data-wp-on--click="actions.scrollPrevious" data-wp-bind--disabled="state.isPreviousDisabled"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 								<span aria-hidden="true">‹</span>
 							</button>
-							<div id="<?php echo esc_attr( $rail_id ); ?>" class="field-observation-showcase-map__thumbs" tabindex="0">
+							<div id="<?php echo esc_attr( $rail_id ); ?>" class="field-observation-showcase-map__thumbs" role="region" aria-label="<?php esc_attr_e( 'Scrollable recent observation thumbnails', 'field-observation-showcase' ); ?>" tabindex="0">
 								<?php if ( empty( $observations ) ) : ?>
 									<p class="field-observation-showcase-map__empty"><?php esc_html_e( 'No recent mapped observations found for this filter.', 'field-observation-showcase' ); ?></p>
 								<?php else : ?>
@@ -491,13 +491,15 @@ final class Field_Observation_Showcase_Renderer {
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
+			<?php if ( ! is_wp_error( $data ) && ! empty( $data['results'] ) ) : ?>
+				<?php $this->render_stats_cards( Field_Observation_Showcase_Cache::displayed_stats( $data ), $stats, $stats_title, $open_links_in_new_tab, $stats_filter_label ); ?>
+			<?php endif; ?>
+			<?php $this->render_filters( $group ); ?>
 			<?php if ( is_wp_error( $data ) ) : ?>
 				<p class="field-observation-showcase__notice"><?php echo esc_html( $data->get_error_message() ); ?></p>
 			<?php elseif ( empty( $data['results'] ) ) : ?>
 				<p class="field-observation-showcase__notice"><?php esc_html_e( 'No observations found for this filter.', 'field-observation-showcase' ); ?></p>
 			<?php else : ?>
-				<?php $this->render_stats_cards( Field_Observation_Showcase_Cache::displayed_stats( $data ), $stats, $stats_title, $open_links_in_new_tab, $stats_filter_label ); ?>
-				<?php $this->render_filters( $group ); ?>
 				<div class="field-observation-showcase__grid">
 					<?php foreach ( $data['results'] as $observation ) : ?>
 						<?php include FIELD_OBSERVATION_SHOWCASE_PATH . 'templates/observation-card.php'; ?>

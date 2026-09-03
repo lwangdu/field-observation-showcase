@@ -17,7 +17,9 @@ final class Field_Observation_Showcase_Cache {
 	const PROJECTS_API_BASE      = 'https://api.inaturalist.org/v1/projects';
 	const PLACES_API_BASE        = 'https://api.inaturalist.org/v1/places';
 	const MAX_PER_PAGE           = 200;
+	const MAX_PAGE               = 1000;
 	const MAX_MAP_MARKERS        = 1000;
+	const MAX_RESPONSE_SIZE      = 10485760;
 	const LOCK_TTL               = 60;
 	const ERROR_TTL              = 120;
 	const STALE_TTL              = WEEK_IN_SECONDS;
@@ -150,7 +152,7 @@ final class Field_Observation_Showcase_Cache {
 			return $args;
 		}
 
-		$cache_key = 'field_observation_showcase_stats_v2_' . md5( wp_json_encode( $args ) );
+		$cache_key = 'field_observation_showcase_stats_v2_' . md5( wp_json_encode( self::source_query_args( $args ) ) );
 
 		return self::cached_result(
 			$cache_key,
@@ -209,7 +211,15 @@ final class Field_Observation_Showcase_Cache {
 			return $args;
 		}
 
-		$cache_key = 'field_observation_showcase_boundary_v1_' . md5( wp_json_encode( $args ) );
+		$cache_key = 'field_observation_showcase_boundary_v1_' . md5(
+			wp_json_encode(
+				array(
+					'project_id'   => $args['project_id'],
+					'project_slug' => $args['project_slug'],
+					'place_id'     => $args['place_id'],
+				)
+			)
+		);
 
 		return self::cached_result(
 			$cache_key,
@@ -580,7 +590,7 @@ final class Field_Observation_Showcase_Cache {
 			'place_id'     => absint( $args['place_id'] ),
 			'user_id'      => sanitize_text_field( $args['user_id'] ),
 			'per_page'     => min( self::MAX_PER_PAGE, max( 1, absint( $args['per_page'] ) ) ),
-			'page'         => max( 1, absint( $args['page'] ) ),
+			'page'         => min( self::MAX_PAGE, max( 1, absint( $args['page'] ) ) ),
 			'group'        => self::sanitize_group( $args['group'] ),
 			'geo'          => ! empty( $args['geo'] ),
 		);
@@ -953,9 +963,10 @@ final class Field_Observation_Showcase_Cache {
 		$response = wp_remote_get(
 			$url,
 			array(
-				'timeout'     => 12,
-				'redirection' => 2,
-				'user-agent'  => 'Field Observation Showcase/' . FIELD_OBSERVATION_SHOWCASE_VERSION . '; ' . home_url( '/' ),
+				'timeout'             => 12,
+				'redirection'         => 2,
+				'limit_response_size' => self::MAX_RESPONSE_SIZE,
+				'user-agent'          => 'Field Observation Showcase/' . FIELD_OBSERVATION_SHOWCASE_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 
@@ -1025,9 +1036,10 @@ final class Field_Observation_Showcase_Cache {
 		$response = wp_remote_get(
 			$url,
 			array(
-				'timeout'     => 12,
-				'redirection' => 2,
-				'user-agent'  => 'Field Observation Showcase/' . FIELD_OBSERVATION_SHOWCASE_VERSION . '; ' . home_url( '/' ),
+				'timeout'             => 12,
+				'redirection'         => 2,
+				'limit_response_size' => self::MAX_RESPONSE_SIZE,
+				'user-agent'          => 'Field Observation Showcase/' . FIELD_OBSERVATION_SHOWCASE_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 
