@@ -103,6 +103,12 @@ composer phpcs
 
 ## Changelog
 
+### 0.2.11
+
+- Linked the full-project button to the canonical iNaturalist project page when a project slug is configured.
+- Declared compatibility with WordPress 7.2 after testing the observation grid, filters, pagination, map, Interactivity API behavior, and iframe editor previews.
+- Refreshed cached source statistics so project-link changes appear immediately.
+
 ### 0.2.10
 
 - Limited remote response sizes and pagination input to reduce resource-exhaustion risk.

@@ -4,7 +4,7 @@ Tags: inaturalist, observations, biodiversity, maps, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.10
+Stable tag: 0.2.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,11 @@ The plugin caches API responses in WordPress transients to reduce page-load time
 2. Observation map with reserve boundary, pins, and recent observation thumbnails.
 
 == Changelog ==
+
+= 0.2.11 =
+* Linked the full-project button to the canonical iNaturalist project page when a project slug is configured.
+* Declared compatibility with WordPress 7.2 after testing the observation grid, filters, pagination, map, Interactivity API behavior, and iframe editor previews.
+* Refreshed cached source statistics so project-link changes appear immediately.
 
 = 0.2.10 =
 * Limited remote response sizes and pagination input to reduce resource-exhaustion risk.
