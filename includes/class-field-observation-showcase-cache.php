@@ -152,7 +152,7 @@ final class Field_Observation_Showcase_Cache {
 			return $args;
 		}
 
-		$cache_key = 'field_observation_showcase_stats_v2_' . md5( wp_json_encode( self::source_query_args( $args ) ) );
+		$cache_key = 'field_observation_showcase_stats_v3_' . md5( wp_json_encode( self::source_query_args( $args ) ) );
 
 		return self::cached_result(
 			$cache_key,
@@ -1140,6 +1140,10 @@ final class Field_Observation_Showcase_Cache {
 	 * @return string
 	 */
 	private static function inat_url( $args ) {
+		if ( '' !== $args['project_slug'] ) {
+			return esc_url_raw( 'https://www.inaturalist.org/projects/' . rawurlencode( $args['project_slug'] ) );
+		}
+
 		$query = self::source_query_args( $args );
 
 		return esc_url_raw( add_query_arg( $query, 'https://www.inaturalist.org/observations' ) );
