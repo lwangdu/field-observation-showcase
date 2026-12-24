@@ -56,7 +56,21 @@ The plugin creates draft starter iNaturalist Observations and Map of Observation
 
 = How do I match my theme's colors? =
 
-Select either observation block and open Appearance > Colors in the block settings. Choose Match theme to use the active theme's palette for the block interface, or Plugin defaults to keep the original colors. Existing blocks keep their original colors unless you change the setting. Map tiles and observation pin colors do not change.
+1. Edit the page and select the iNaturalist Observations or iNaturalist Observations Map block.
+2. In the settings sidebar, select the Block tab and expand Appearance.
+3. Under Colors, choose Match theme to use colors from the active theme's palette. Choose Plugin defaults to keep or restore the original palette.
+4. Preview the result, then save or update the page.
+
+This setting applies only to the selected block. Existing blocks keep their original colors unless changed. Map tiles and observation pin colors do not change.
+
+= How do I change the statistics card colors? =
+
+1. Select the iNaturalist Observations block. These controls are not available on the map block.
+2. In the Block sidebar, expand Statistics colors. It is a separate panel from Appearance.
+3. Choose a color for Showing on this page background, All-time source background, Stats headings and labels, or Stats numbers and project link.
+4. Check that the text is easy to read against both backgrounds, then save or update the page.
+
+Custom statistics colors override the selected color mode only for the controls you change. Use Clear on a picker to return that color to Plugin defaults or Match theme, whichever is selected under Appearance > Colors.
 
 = Does this plugin require an iNaturalist API key? =
 
@@ -65,10 +79,6 @@ No. It uses public iNaturalist API endpoints.
 = Does this plugin store observation data permanently? =
 
 The plugin caches API responses in WordPress transients to reduce page-load time and API pressure. The cache can be cleared from the plugin settings page.
-
-= How do I change the statistics card colors? =
-
-Select the iNaturalist Observations block and open Statistics colors in the block settings. Set each card background separately, or change the headings and labels or the numbers and project link. Clear a color to restore the value from Plugin defaults or Match theme.
 
 == Screenshots ==
 
@@ -79,6 +89,8 @@ Select the iNaturalist Observations block and open Statistics colors in the bloc
 
 = 0.2.13 =
 * Added editor color controls for the two observation statistics card backgrounds, headings and labels, and numbers and project link. Clearing a custom color restores the selected block color mode.
+* Fixed a WordPress coding standards issue in the statistics card markup.
+* Made the observation statistics and recent mapped observations named groups for assistive technology.
 
 = 0.2.12 =
 * Added Plugin defaults and Match theme color options to both blocks. Existing colors remain the default, and map tiles and pins are unchanged.

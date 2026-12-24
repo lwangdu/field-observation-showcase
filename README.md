@@ -39,9 +39,23 @@ The plugin creates draft starter `iNaturalist Observations` and `Map of Observat
 
 ## Block Colors
 
-Select either observation block and open **Appearance → Colors** in the block sidebar. **Plugin defaults** keeps the original colors, including on existing blocks. **Match theme** uses the active theme's palette for the block interface. Map tiles and observation pin colors stay the same in both modes.
+### Match the active theme
 
-On the **iNaturalist Observations** block, open **Statistics colors** to set the two card backgrounds, headings and labels, and numbers and project link separately from the rest of the block. Clear a color to restore its value from the selected color mode.
+1. Edit the page and select the **iNaturalist Observations** or **iNaturalist Observations Map** block.
+2. In the settings sidebar, select the **Block** tab and expand **Appearance**.
+3. Under **Colors**, choose **Match theme** to use colors from the active theme's palette. Choose **Plugin defaults** to keep or restore the original palette.
+4. Preview the result, then save or update the page.
+
+The setting applies only to the selected block. Existing blocks keep their original colors unless changed. Map tiles and observation pin colors stay the same in both modes.
+
+### Customize the statistics cards
+
+1. Select the **iNaturalist Observations** block. These controls aren't available on the map block.
+2. In the **Block** sidebar, expand **Statistics colors**. It's a separate panel from **Appearance**.
+3. Use the picker for the part you want to change: **Showing on this page background**, **All-time source background**, **Stats headings and labels**, or **Stats numbers and project link**.
+4. Check that the text is easy to read against both backgrounds, then save or update the page.
+
+Custom statistics colors override the selected color mode only for the controls you change. Use **Clear** on a picker to return that color to **Plugin defaults** or **Match theme**, whichever is selected under **Appearance → Colors**.
 
 ## Map Page
 
@@ -113,6 +127,8 @@ composer phpcs
 ### 0.2.13
 
 - Added editor color controls for the two observation statistics card backgrounds, headings and labels, and numbers and project link. Clearing a custom color restores the selected block color mode.
+- Fixed a WordPress coding standards issue in the statistics card markup.
+- Made the observation statistics and recent mapped observations named groups for assistive technology.
 
 ### 0.2.12
 

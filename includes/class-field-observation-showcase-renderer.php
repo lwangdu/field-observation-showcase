@@ -393,7 +393,7 @@ final class Field_Observation_Showcase_Renderer {
 			<?php else : ?>
 				<div class="field-observation-showcase-map" data-observations="<?php echo esc_attr( wp_json_encode( $observations ) ); ?>" data-boundary="<?php echo esc_attr( wp_json_encode( $boundary_data ) ); ?>" data-open-links-new-tab="<?php echo $open_links_in_new_tab ? 'true' : 'false'; ?>" data-view-label="<?php esc_attr_e( 'View on iNaturalist', 'field-observation-showcase' ); ?>" data-new-tab-label="<?php esc_attr_e( 'opens in a new tab', 'field-observation-showcase' ); ?>">
 					<div id="<?php echo esc_attr( $map_id ); ?>" class="field-observation-showcase-map__canvas" data-map-id="<?php echo esc_attr( $map_id ); ?>" role="region" aria-label="<?php esc_attr_e( 'Interactive observation map', 'field-observation-showcase' ); ?>"></div>
-					<div class="field-observation-showcase-map__recent" aria-label="<?php esc_attr_e( 'Recent mapped observations', 'field-observation-showcase' ); ?>">
+					<div class="field-observation-showcase-map__recent" role="group" aria-label="<?php esc_attr_e( 'Recent mapped observations', 'field-observation-showcase' ); ?>">
 						<h3 class="field-observation-showcase-map__recent-title"><?php esc_html_e( 'Recent Observations', 'field-observation-showcase' ); ?></h3>
 						<div class="field-observation-showcase-map__carousel"<?php echo $use_interactivity_api ? ' data-wp-interactive="field-observation-showcase/observations-map" ' . $carousel_context . ' data-wp-init="callbacks.initCarousel"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 							<button class="field-observation-showcase-map__nav field-observation-showcase-map__nav--prev" type="button" aria-label="<?php esc_attr_e( 'Previous observations', 'field-observation-showcase' ); ?>"<?php echo $use_interactivity_api ? ' data-wp-on--click="actions.scrollPrevious" data-wp-bind--disabled="state.isPreviousDisabled"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -580,7 +580,11 @@ final class Field_Observation_Showcase_Renderer {
 	 */
 	private function render_stats_cards( $displayed_stats, $source_stats, $title, $open_links_in_new_tab, $filter_label, $style ) {
 		?>
-		<div class="field-observation-showcase-stats" aria-label="<?php esc_attr_e( 'iNaturalist observation summary', 'field-observation-showcase' ); ?>"<?php if ( '' !== $style ) : ?> style="<?php echo esc_attr( $style ); ?>"<?php endif; ?>>
+		<div class="field-observation-showcase-stats" role="group" aria-label="<?php esc_attr_e( 'iNaturalist observation summary', 'field-observation-showcase' ); ?>"
+			<?php if ( '' !== $style ) : ?>
+				style="<?php echo esc_attr( $style ); ?>"
+			<?php endif; ?>
+		>
 			<div class="field-observation-showcase-stats__card">
 				<p class="field-observation-showcase-stats__eyebrow"><?php esc_html_e( 'Showing on this page', 'field-observation-showcase' ); ?></p>
 				<div class="field-observation-showcase-stats__metrics">
