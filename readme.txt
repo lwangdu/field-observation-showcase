@@ -4,7 +4,7 @@ Tags: inaturalist, observations, biodiversity, maps, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.11
+Stable tag: 0.2.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ Features include:
 
 * Dynamic iNaturalist Observations block.
 * Dynamic iNaturalist Observations Map block.
+* Per-block color setting: keep the plugin colors or match the active theme.
 * Source options for iNaturalist project slug, project ID, place ID, or user/account login.
 * Observation cards with photo, common name, scientific name, observation date, observer, and quality grade.
 * Filters for all observations, birds, mammals, reptiles, amphibians, plants, insects, and fungi.
@@ -53,6 +54,10 @@ The plugin creates draft starter iNaturalist Observations and Map of Observation
 
 == Frequently Asked Questions ==
 
+= How do I match my theme's colors? =
+
+Select either observation block and open Appearance > Colors in the block settings. Choose Match theme to use the active theme's palette for the block interface, or Plugin defaults to keep the original colors. Existing blocks keep their original colors unless you change the setting. Map tiles and observation pin colors do not change.
+
 = Does this plugin require an iNaturalist API key? =
 
 No. It uses public iNaturalist API endpoints.
@@ -67,6 +72,10 @@ The plugin caches API responses in WordPress transients to reduce page-load time
 2. Observation map with reserve boundary, pins, and recent observation thumbnails.
 
 == Changelog ==
+
+= 0.2.12 =
+* Added Plugin defaults and Match theme color options to both blocks. Existing colors remain the default, and map tiles and pins are unchanged.
+* Fixed the Recent Observations carousel arrows in the block editor without changing the front-end carousel behavior.
 
 = 0.2.11 =
 * Linked the full-project button to the canonical iNaturalist project page when a project slug is configured.

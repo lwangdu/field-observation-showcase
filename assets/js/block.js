@@ -8,6 +8,7 @@
 	var Spinner = components.Spinner;
 	var TextControl = components.TextControl;
 	var ToggleControl = components.ToggleControl;
+	var SelectControl = components.SelectControl;
 	var ServerSideRender = serverSideRender;
 	var __ = i18n.__;
 	var settings = window.fieldObservationShowcase || {};
@@ -16,6 +17,24 @@
 	var defaultPerPage = settings.defaultPerPage || 100;
 	var maxPerPage = settings.maxPerPage || 200;
 	var openLinksInNewTab = settings.openLinksInNewTab !== false;
+
+	function AppearancePanel( props ) {
+		return el(
+			PanelBody,
+			{ title: __( 'Appearance', 'field-observation-showcase' ), initialOpen: false },
+			el( SelectControl, {
+				label: __( 'Colors', 'field-observation-showcase' ),
+				value: props.attributes.colorMode,
+				options: [
+					{ label: __( 'Plugin defaults', 'field-observation-showcase' ), value: 'default' },
+					{ label: __( 'Match theme', 'field-observation-showcase' ), value: 'theme' }
+				],
+				onChange: function ( value ) {
+					props.setAttributes( { colorMode: value } );
+				}
+			} )
+		);
+	}
 
 	function initPreviewMaps( root ) {
 		if ( window.fieldObservationShowcaseInitMaps ) {
@@ -166,6 +185,11 @@
 			openLinksInNewTab: {
 				type: 'boolean',
 				default: openLinksInNewTab
+			},
+			colorMode: {
+				type: 'string',
+				enum: [ 'default', 'theme' ],
+				default: 'default'
 			}
 		},
 		edit: function ( props ) {
@@ -177,6 +201,7 @@
 				el(
 					InspectorControls,
 					{},
+					el( AppearancePanel, props ),
 					el(
 						PanelBody,
 						{ title: __( 'iNaturalist Source', 'field-observation-showcase' ) },
@@ -282,6 +307,11 @@
 			openLinksInNewTab: {
 				type: 'boolean',
 				default: openLinksInNewTab
+			},
+			colorMode: {
+				type: 'string',
+				enum: [ 'default', 'theme' ],
+				default: 'default'
 			}
 		},
 		edit: function ( props ) {
@@ -293,6 +323,7 @@
 				el(
 					InspectorControls,
 					{},
+					el( AppearancePanel, props ),
 					el(
 						PanelBody,
 						{ title: __( 'iNaturalist Map Source', 'field-observation-showcase' ) },

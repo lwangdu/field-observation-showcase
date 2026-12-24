@@ -31,6 +31,11 @@
         "openLinksInNewTab": {
             "type": "boolean"
         },
+        "colorMode": {
+            "type": "string",
+            "enum": ["default", "theme"],
+            "default": "default"
+        },
         "title": {
             "type": "string"
         },

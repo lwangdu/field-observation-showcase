@@ -498,6 +498,74 @@
 	margin-block-start: 0.45rem;
 }
 
+.field-observation-showcase--match-theme {
+	--field-observation-showcase-accent: var(--wp--preset--color--contrast, #1f5f3b);
+	--field-observation-showcase-muted: var(--wp--preset--color--contrast, #59635b);
+	--field-observation-showcase-surface: var(--wp--preset--color--base, #fff);
+	--field-observation-showcase-theme-text: var(--wp--preset--color--contrast, #26332a);
+	--field-observation-showcase-theme-tint: var(--wp--preset--color--primary, var(--field-observation-showcase-accent));
+
+	color: var(--field-observation-showcase-theme-text);
+}
+
+.field-observation-showcase--match-theme :is(
+	.field-observation-showcase__summary,
+	.field-observation-showcase-card__scientific,
+	.field-observation-showcase-card__placeholder,
+	.field-observation-showcase-stats__eyebrow,
+	.field-observation-showcase-stats__metric strong,
+	.field-observation-showcase-stats__metric span,
+	.field-observation-showcase-stats__link
+) {
+	color: var(--field-observation-showcase-theme-text);
+}
+
+.field-observation-showcase--match-theme :is(
+	.field-observation-showcase-stats__card,
+	.field-observation-showcase-map__recent,
+	.field-observation-showcase-map__recent-title,
+	.field-observation-showcase__filter:not(:is(.is-active, :hover, :focus)),
+	.field-observation-showcase-pagination__link:not(:is(.is-current, :hover, :focus))
+) {
+	background: var(--field-observation-showcase-surface);
+	color: var(--field-observation-showcase-theme-text);
+}
+
+.field-observation-showcase--match-theme :is(
+	.field-observation-showcase-stats__card--source,
+	.field-observation-showcase-card__media,
+	.field-observation-showcase-map__thumb
+) {
+	background: var(--field-observation-showcase-surface);
+	background: color-mix(in srgb, var(--field-observation-showcase-theme-tint) 7%, var(--field-observation-showcase-surface));
+}
+
+.field-observation-showcase--match-theme :is(
+	.field-observation-showcase__filter:is(.is-active, :hover, :focus),
+	.field-observation-showcase-pagination__link:is(.is-current, :hover, :focus),
+	.field-observation-showcase-card__group,
+	.field-observation-showcase-map__nav
+) {
+	background: var(--field-observation-showcase-accent);
+	color: var(--field-observation-showcase-surface);
+}
+
+.field-observation-showcase--match-theme .field-observation-showcase-stats__link {
+	text-decoration: underline;
+}
+
+.field-observation-showcase--match-theme .field-observation-showcase-map__thumb {
+	color: var(--field-observation-showcase-theme-text);
+}
+
+.field-observation-showcase--match-theme .leaflet-popup-content a {
+	color: #1f5f3b;
+}
+
+.field-observation-showcase--match-theme .field-observation-showcase-map__thumb:is(:hover, :focus-visible, .is-active) {
+	box-shadow: 0 0 0 2px var(--field-observation-showcase-surface), 0 0 0 5px var(--field-observation-showcase-accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.field-observation-showcase__filter,
 	.field-observation-showcase.is-loading .field-observation-showcase__grid,

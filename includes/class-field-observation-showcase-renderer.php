@@ -223,6 +223,11 @@ final class Field_Observation_Showcase_Renderer {
 				'type'    => 'boolean',
 				'default' => ! empty( $defaults['openLinksInNewTab'] ),
 			),
+			'colorMode'         => array(
+				'type'    => 'string',
+				'enum'    => array( 'default', 'theme' ),
+				'default' => 'default',
+			),
 			'title'             => array(
 				'type'    => 'string',
 				'default' => sanitize_text_field( $defaults['title'] ),
@@ -278,6 +283,7 @@ final class Field_Observation_Showcase_Renderer {
 				'user_id'      => $attributes['userId'] ?? '',
 				'per_page'     => $attributes['perPage'] ?? $options['per_page'],
 				'open_links'   => $attributes['openLinksInNewTab'] ?? $options['open_new_tab'],
+				'match_theme'  => 'theme' === ( $attributes['colorMode'] ?? '' ),
 				'title'        => $attributes['title'] ?? '',
 				'summary'      => $attributes['summary'] ?? '',
 			)
@@ -301,6 +307,7 @@ final class Field_Observation_Showcase_Renderer {
 				'user_id'      => $attributes['userId'] ?? '',
 				'per_page'     => $attributes['perPage'] ?? min( Field_Observation_Showcase_Cache::MAX_PER_PAGE, 200 ),
 				'open_links'   => $attributes['openLinksInNewTab'] ?? $options['open_new_tab'],
+				'match_theme'  => 'theme' === ( $attributes['colorMode'] ?? '' ),
 				'title'        => $attributes['title'] ?? '',
 				'summary'      => $attributes['summary'] ?? '',
 			)
@@ -359,7 +366,7 @@ final class Field_Observation_Showcase_Renderer {
 
 		ob_start();
 		?>
-		<section class="field-observation-showcase field-observation-showcase-map-view"<?php echo $labelledby; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<section class="field-observation-showcase field-observation-showcase-map-view<?php echo $args['match_theme'] ? ' field-observation-showcase--match-theme' : ''; ?>"<?php echo $labelledby; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $has_header ) : ?>
 				<div class="field-observation-showcase__header">
 					<?php if ( '' !== $title ) : ?>
@@ -480,7 +487,7 @@ final class Field_Observation_Showcase_Renderer {
 
 		ob_start();
 		?>
-		<section class="field-observation-showcase"<?php echo $labelledby; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $use_interactivity_api ? ' data-wp-interactive="field-observation-showcase/observations" ' . $section_context . ' data-wp-bind--aria-busy="state.isPaginationLoading" data-wp-class--is-loading="state.isPaginationLoading"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<section class="field-observation-showcase<?php echo $args['match_theme'] ? ' field-observation-showcase--match-theme' : ''; ?>"<?php echo $labelledby; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $use_interactivity_api ? ' data-wp-interactive="field-observation-showcase/observations" ' . $section_context . ' data-wp-bind--aria-busy="state.isPaginationLoading" data-wp-class--is-loading="state.isPaginationLoading"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $has_header ) : ?>
 				<div class="field-observation-showcase__header">
 					<?php if ( '' !== $title ) : ?>

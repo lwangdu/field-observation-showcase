@@ -10,6 +10,7 @@ This plugin is an independent WordPress plugin that displays publicly available 
 
 - Dynamic `iNaturalist Observations` block.
 - Dynamic `iNaturalist Observations Map` block.
+- Per-block color setting: keep the plugin colors or match the active theme.
 - iNaturalist source options for project slug, project ID fallback, place ID, or user/account login.
 - Observation cards with photo, common name, scientific name, observation date, observer, and quality grade.
 - Filters for all observations, birds, mammals, reptiles, amphibians, plants, insects, and fungi.
@@ -35,6 +36,10 @@ This plugin is an independent WordPress plugin that displays publicly available 
    - `Open iNaturalist links in a new tab` for per-block link behavior.
 
 The plugin creates draft starter `iNaturalist Observations` and `Map of Observations` pages on activation if they do not already exist. Review and publish those pages when ready.
+
+## Block Colors
+
+Select either observation block and open **Appearance → Colors** in the block sidebar. **Plugin defaults** keeps the original colors, including on existing blocks. **Match theme** uses the active theme's palette for the block interface. Map tiles and observation pin colors stay the same in both modes.
 
 ## Map Page
 
@@ -102,6 +107,11 @@ composer phpcs
 ```
 
 ## Changelog
+
+### 0.2.12
+
+- Added Plugin defaults and Match theme color options to both blocks. Existing colors remain the default, and map tiles and pins are unchanged.
+- Fixed the Recent Observations carousel arrows in the block editor without changing the front-end carousel behavior.
 
 ### 0.2.11
 
