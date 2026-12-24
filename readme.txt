@@ -4,7 +4,7 @@ Tags: inaturalist, observations, biodiversity, maps, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.12
+Stable tag: 0.2.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,12 +66,19 @@ No. It uses public iNaturalist API endpoints.
 
 The plugin caches API responses in WordPress transients to reduce page-load time and API pressure. The cache can be cleared from the plugin settings page.
 
+= How do I change the statistics card colors? =
+
+Select the iNaturalist Observations block and open Statistics colors in the block settings. Set each card background separately, or change the headings and labels or the numbers and project link. Clear a color to restore the value from Plugin defaults or Match theme.
+
 == Screenshots ==
 
 1. Observation grid with filters, stats, cards, and pagination.
 2. Observation map with reserve boundary, pins, and recent observation thumbnails.
 
 == Changelog ==
+
+= 0.2.13 =
+* Added editor color controls for the two observation statistics card backgrounds, headings and labels, and numbers and project link. Clearing a custom color restores the selected block color mode.
 
 = 0.2.12 =
 * Added Plugin defaults and Match theme color options to both blocks. Existing colors remain the default, and map tiles and pins are unchanged.

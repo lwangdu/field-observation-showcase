@@ -36,6 +36,45 @@
 		);
 	}
 
+	function StatsColorsPanel( props ) {
+		var palette = blockEditor.useSettings ? blockEditor.useSettings( 'color.palette' )[ 0 ] : undefined;
+		var fields = [
+			[ 'statsPageBackground', __( 'Showing on this page background', 'field-observation-showcase' ) ],
+			[ 'statsSourceBackground', __( 'All-time source background', 'field-observation-showcase' ) ],
+			[ 'statsTextColor', __( 'Stats headings and labels', 'field-observation-showcase' ) ],
+			[ 'statsAccentColor', __( 'Stats numbers and project link', 'field-observation-showcase' ) ]
+		];
+
+		if ( Array.isArray( palette ) ) {
+			palette = palette.filter( function ( preset ) {
+				return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test( preset.color );
+			} );
+		}
+
+		return el(
+			PanelBody,
+			{ title: __( 'Statistics colors', 'field-observation-showcase' ), initialOpen: false },
+			fields.map( function ( field ) {
+				return el(
+					'fieldset',
+					{ key: field[ 0 ] },
+					el( 'legend', {}, field[ 1 ] ),
+					el( components.ColorPalette, {
+						'aria-label': field[ 1 ],
+						colors: palette,
+						value: props.attributes[ field[ 0 ] ] || undefined,
+						clearable: true,
+						onChange: function ( value ) {
+							var attributes = {};
+							attributes[ field[ 0 ] ] = value || '';
+							props.setAttributes( attributes );
+						}
+					} )
+				);
+			} )
+		);
+	}
+
 	function initPreviewMaps( root ) {
 		if ( window.fieldObservationShowcaseInitMaps ) {
 			window.fieldObservationShowcaseInitMaps( root );
@@ -182,6 +221,10 @@
 				type: 'number',
 				default: defaultPerPage
 			},
+			statsPageBackground: { type: 'string', default: '' },
+			statsSourceBackground: { type: 'string', default: '' },
+			statsTextColor: { type: 'string', default: '' },
+			statsAccentColor: { type: 'string', default: '' },
 			openLinksInNewTab: {
 				type: 'boolean',
 				default: openLinksInNewTab
@@ -202,6 +245,7 @@
 					InspectorControls,
 					{},
 					el( AppearancePanel, props ),
+					el( StatsColorsPanel, props ),
 					el(
 						PanelBody,
 						{ title: __( 'iNaturalist Source', 'field-observation-showcase' ) },

@@ -79,17 +79,17 @@
 }
 
 .field-observation-showcase-stats__card {
-	background: #f6f6f6;
+	background: var(--fos-stats-page-bg, #f6f6f6);
 	border-radius: 8px;
 	padding: 1.25rem;
 }
 
 .field-observation-showcase-stats__card--source {
-	background: #edf6fc;
+	background: var(--fos-stats-source-bg, #edf6fc);
 }
 
 .field-observation-showcase-stats__eyebrow {
-	color: #4f5550;
+	color: var(--fos-stats-text, #4f5550);
 	font-size: 0.78rem;
 	font-weight: 700;
 	letter-spacing: 0.04em;
@@ -98,7 +98,7 @@
 }
 
 .field-observation-showcase-stats__card--source .field-observation-showcase-stats__eyebrow {
-	color: #174b70;
+	color: var(--fos-stats-text, #174b70);
 }
 
 .field-observation-showcase-stats__metrics {
@@ -114,7 +114,7 @@
 }
 
 .field-observation-showcase-stats__metric strong {
-	color: #236fa6;
+	color: var(--fos-stats-accent, #236fa6);
 	display: block;
 	font-size: 1.75rem;
 	font-weight: 700;
@@ -122,7 +122,7 @@
 }
 
 .field-observation-showcase-stats__metric span {
-	color: #4f5550;
+	color: var(--fos-stats-text, #4f5550);
 	display: block;
 	font-size: 0.78rem;
 	letter-spacing: 0.04em;
@@ -131,7 +131,7 @@
 }
 
 .field-observation-showcase-stats__link {
-	color: #176ca8;
+	color: var(--fos-stats-accent, #176ca8);
 	display: block;
 	font-weight: 700;
 	margin-block-start: 1rem;
@@ -511,17 +511,12 @@
 .field-observation-showcase--match-theme :is(
 	.field-observation-showcase__summary,
 	.field-observation-showcase-card__scientific,
-	.field-observation-showcase-card__placeholder,
-	.field-observation-showcase-stats__eyebrow,
-	.field-observation-showcase-stats__metric strong,
-	.field-observation-showcase-stats__metric span,
-	.field-observation-showcase-stats__link
+	.field-observation-showcase-card__placeholder
 ) {
 	color: var(--field-observation-showcase-theme-text);
 }
 
 .field-observation-showcase--match-theme :is(
-	.field-observation-showcase-stats__card,
 	.field-observation-showcase-map__recent,
 	.field-observation-showcase-map__recent-title,
 	.field-observation-showcase__filter:not(:is(.is-active, :hover, :focus)),
@@ -532,7 +527,6 @@
 }
 
 .field-observation-showcase--match-theme :is(
-	.field-observation-showcase-stats__card--source,
 	.field-observation-showcase-card__media,
 	.field-observation-showcase-map__thumb
 ) {
@@ -548,6 +542,24 @@
 ) {
 	background: var(--field-observation-showcase-accent);
 	color: var(--field-observation-showcase-surface);
+}
+
+.field-observation-showcase--match-theme .field-observation-showcase-stats__card {
+	background: var(--fos-stats-page-bg, var(--field-observation-showcase-surface));
+	color: var(--field-observation-showcase-theme-text);
+}
+
+.field-observation-showcase--match-theme .field-observation-showcase-stats__card--source {
+	background: var(--fos-stats-source-bg, var(--field-observation-showcase-surface));
+	background: var(--fos-stats-source-bg, color-mix(in srgb, var(--field-observation-showcase-theme-tint) 7%, var(--field-observation-showcase-surface)));
+}
+
+.field-observation-showcase--match-theme :is(.field-observation-showcase-stats__eyebrow, .field-observation-showcase-stats__metric span) {
+	color: var(--fos-stats-text, var(--field-observation-showcase-theme-text));
+}
+
+.field-observation-showcase--match-theme :is(.field-observation-showcase-stats__metric strong, .field-observation-showcase-stats__link) {
+	color: var(--fos-stats-accent, var(--field-observation-showcase-theme-text));
 }
 
 .field-observation-showcase--match-theme .field-observation-showcase-stats__link {

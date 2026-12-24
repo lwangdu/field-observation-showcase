@@ -117,6 +117,13 @@ final class Field_Observation_Showcase_Renderer {
 			)
 		);
 
+		foreach ( array_keys( self::STATS_COLOR_PROPERTIES ) as $attribute ) {
+			$observation_attributes[ $attribute ] = array(
+				'type'    => 'string',
+				'default' => '',
+			);
+		}
+
 		register_block_type(
 			FIELD_OBSERVATION_SHOWCASE_PATH . 'blocks/observations',
 			array(
@@ -284,6 +291,7 @@ final class Field_Observation_Showcase_Renderer {
 				'per_page'     => $attributes['perPage'] ?? $options['per_page'],
 				'open_links'   => $attributes['openLinksInNewTab'] ?? $options['open_new_tab'],
 				'match_theme'  => 'theme' === ( $attributes['colorMode'] ?? '' ),
+				'stats_style'  => $this->stats_color_style( $attributes ),
 				'title'        => $attributes['title'] ?? '',
 				'summary'      => $attributes['summary'] ?? '',
 			)
@@ -499,7 +507,7 @@ final class Field_Observation_Showcase_Renderer {
 				</div>
 			<?php endif; ?>
 			<?php if ( ! is_wp_error( $data ) && ! empty( $data['results'] ) ) : ?>
-				<?php $this->render_stats_cards( Field_Observation_Showcase_Cache::displayed_stats( $data ), $stats, $stats_title, $open_links_in_new_tab, $stats_filter_label ); ?>
+				<?php $this->render_stats_cards( Field_Observation_Showcase_Cache::displayed_stats( $data ), $stats, $stats_title, $open_links_in_new_tab, $stats_filter_label, $args['stats_style'] ); ?>
 			<?php endif; ?>
 			<?php $this->render_filters( $group ); ?>
 			<?php if ( is_wp_error( $data ) ) : ?>
@@ -532,6 +540,34 @@ final class Field_Observation_Showcase_Renderer {
 		return '' !== $group && isset( $options[ $group ] ) ? $options[ $group ] : '';
 	}
 
+	private const STATS_COLOR_PROPERTIES = array(
+		'statsPageBackground'   => '--fos-stats-page-bg',
+		'statsSourceBackground' => '--fos-stats-source-bg',
+		'statsTextColor'        => '--fos-stats-text',
+		'statsAccentColor'      => '--fos-stats-accent',
+	);
+
+	/**
+	 * Build safe CSS variables for the explicitly selected stats colors.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string
+	 */
+	private function stats_color_style( $attributes ) {
+		$declarations = array();
+
+		foreach ( self::STATS_COLOR_PROPERTIES as $attribute => $property ) {
+			$value = $attributes[ $attribute ] ?? '';
+			$color = is_string( $value ) ? sanitize_hex_color( $value ) : '';
+
+			if ( $color ) {
+				$declarations[] = $property . ':' . $color;
+			}
+		}
+
+		return implode( ';', $declarations );
+	}
+
 	/**
 	 * Render observation summary cards.
 	 *
@@ -540,10 +576,11 @@ final class Field_Observation_Showcase_Renderer {
 	 * @param string      $title                 Source title.
 	 * @param bool        $open_links_in_new_tab Whether links open in a new tab.
 	 * @param string      $filter_label          Active filter label.
+	 * @param string      $style                 Custom stats color declarations.
 	 */
-	private function render_stats_cards( $displayed_stats, $source_stats, $title, $open_links_in_new_tab, $filter_label = '' ) {
+	private function render_stats_cards( $displayed_stats, $source_stats, $title, $open_links_in_new_tab, $filter_label, $style ) {
 		?>
-		<div class="field-observation-showcase-stats" aria-label="<?php esc_attr_e( 'iNaturalist observation summary', 'field-observation-showcase' ); ?>">
+		<div class="field-observation-showcase-stats" aria-label="<?php esc_attr_e( 'iNaturalist observation summary', 'field-observation-showcase' ); ?>"<?php if ( '' !== $style ) : ?> style="<?php echo esc_attr( $style ); ?>"<?php endif; ?>>
 			<div class="field-observation-showcase-stats__card">
 				<p class="field-observation-showcase-stats__eyebrow"><?php esc_html_e( 'Showing on this page', 'field-observation-showcase' ); ?></p>
 				<div class="field-observation-showcase-stats__metrics">

@@ -41,6 +41,8 @@ The plugin creates draft starter `iNaturalist Observations` and `Map of Observat
 
 Select either observation block and open **Appearance → Colors** in the block sidebar. **Plugin defaults** keeps the original colors, including on existing blocks. **Match theme** uses the active theme's palette for the block interface. Map tiles and observation pin colors stay the same in both modes.
 
+On the **iNaturalist Observations** block, open **Statistics colors** to set the two card backgrounds, headings and labels, and numbers and project link separately from the rest of the block. Clear a color to restore its value from the selected color mode.
+
 ## Map Page
 
 Use the `iNaturalist Observations Map` block to show a compact map of recent georeferenced observations with a small recent-observations photo strip underneath.
@@ -107,6 +109,10 @@ composer phpcs
 ```
 
 ## Changelog
+
+### 0.2.13
+
+- Added editor color controls for the two observation statistics card backgrounds, headings and labels, and numbers and project link. Clearing a custom color restores the selected block color mode.
 
 ### 0.2.12
 

@@ -10,6 +10,22 @@
     "editorScript": "field-observation-showcase-block",
     "style": "field-observation-showcase",
     "attributes": {
+        "statsPageBackground": {
+            "type": "string",
+            "default": ""
+        },
+        "statsSourceBackground": {
+            "type": "string",
+            "default": ""
+        },
+        "statsTextColor": {
+            "type": "string",
+            "default": ""
+        },
+        "statsAccentColor": {
+            "type": "string",
+            "default": ""
+        },
         "projectId": {
             "type": "number"
         },
