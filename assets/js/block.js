@@ -23,26 +23,97 @@
 		}
 	}
 
+	function initPreviewCarousel( carousel ) {
+		var rail = carousel.querySelector( '.field-observation-showcase-map__thumbs' );
+		var previous = carousel.querySelector( '.field-observation-showcase-map__nav--prev' );
+		var next = carousel.querySelector( '.field-observation-showcase-map__nav--next' );
+		var frame = carousel.ownerDocument.defaultView;
+		var resizeObserver;
+
+		if ( ! rail || ! previous || ! next || ! frame ) {
+			return;
+		}
+
+		function updateButtons() {
+			var maxScroll = Math.max( 0, rail.scrollWidth - rail.clientWidth );
+			var offset = Math.abs( rail.scrollLeft );
+
+			previous.disabled = offset <= 2;
+			next.disabled = offset >= maxScroll - 2;
+		}
+
+		function scrollByPage( direction ) {
+			var sign = frame.getComputedStyle( rail ).direction === 'rtl' ? -1 : 1;
+			var reduceMotion = frame.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+			rail.scrollBy( {
+				left: direction * sign * Math.max( 120, rail.clientWidth - 48 ),
+				behavior: reduceMotion ? 'instant' : 'smooth'
+			} );
+		}
+
+		function scrollPrevious() {
+			scrollByPage( -1 );
+		}
+
+		function scrollNext() {
+			scrollByPage( 1 );
+		}
+
+		previous.addEventListener( 'click', scrollPrevious );
+		next.addEventListener( 'click', scrollNext );
+		rail.addEventListener( 'scroll', updateButtons, { passive: true } );
+		frame.addEventListener( 'resize', updateButtons );
+		if ( frame.ResizeObserver ) {
+			resizeObserver = new frame.ResizeObserver( updateButtons );
+			resizeObserver.observe( rail );
+		}
+		updateButtons();
+
+		return function () {
+			previous.removeEventListener( 'click', scrollPrevious );
+			next.removeEventListener( 'click', scrollNext );
+			rail.removeEventListener( 'scroll', updateButtons );
+			frame.removeEventListener( 'resize', updateButtons );
+			if ( resizeObserver ) {
+				resizeObserver.disconnect();
+			}
+		};
+	}
+
 	function MapServerSidePreview( props ) {
 		var ref = useRef();
 
 		useEffect( function () {
 			var observer;
+			var timeout;
+			var carousel;
+			var cleanupCarousel;
 			var root = ref.current;
 
 			if ( ! root ) {
 				return;
 			}
 
-			initPreviewMaps( root );
-			setTimeout( function () {
+			function initPreview() {
+				var currentCarousel = root.querySelector( '.field-observation-showcase-map__carousel' );
+
 				initPreviewMaps( root );
-			}, 250 );
+				// ServerSideRender replaces the preview HTML without hydrating its directives.
+				if ( currentCarousel !== carousel || ( currentCarousel && ! cleanupCarousel ) ) {
+					if ( cleanupCarousel ) {
+						cleanupCarousel();
+					}
+					carousel = currentCarousel;
+					cleanupCarousel = carousel ? initPreviewCarousel( carousel ) : undefined;
+				}
+			}
+
+			initPreview();
+			timeout = setTimeout( initPreview, 250 );
 
 			if ( window.MutationObserver ) {
-				observer = new window.MutationObserver( function () {
-					initPreviewMaps( root );
-				} );
+				observer = new window.MutationObserver( initPreview );
 				observer.observe( root, {
 					childList: true,
 					subtree: true
@@ -50,8 +121,12 @@
 			}
 
 			return function () {
+				clearTimeout( timeout );
 				if ( observer ) {
 					observer.disconnect();
+				}
+				if ( cleanupCarousel ) {
+					cleanupCarousel();
 				}
 			};
 		}, [ JSON.stringify( props.attributes ) ] );
