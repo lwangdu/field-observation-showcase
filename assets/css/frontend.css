@@ -450,6 +450,10 @@
 	transition: background-color 160ms ease, opacity 160ms ease;
 }
 
+.field-observation-showcase-map-view:not(.field-observation-showcase--match-theme) .field-observation-showcase-map__nav--prev:enabled:not(:hover, :focus-visible) {
+	color: #333;
+}
+
 .field-observation-showcase-map__nav--next {
 	background: #6da400;
 }

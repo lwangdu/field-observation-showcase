@@ -129,6 +129,7 @@ composer phpcs
 - Added editor color controls for the two observation statistics card backgrounds, headings and labels, and numbers and project link. Clearing a custom color restores the selected block color mode.
 - Fixed a WordPress coding standards issue in the statistics card markup.
 - Made the observation statistics and recent mapped observations named groups for assistive technology.
+- Improved contrast for the enabled Previous arrow in the Recent Observations carousel when using Plugin defaults.
 
 ### 0.2.12
 
